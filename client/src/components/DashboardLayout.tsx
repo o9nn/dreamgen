@@ -21,15 +21,21 @@ import {
 } from "@/components/ui/sidebar";
 import { getLoginUrl } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
-import { LayoutDashboard, LogOut, PanelLeft, Users } from "lucide-react";
+import { LayoutDashboard, LogOut, PanelLeft, Users, MessageSquare, BookOpen, Wand2, Image, Key, Library } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
 
 const menuItems = [
-  { icon: LayoutDashboard, label: "Page 1", path: "/" },
-  { icon: Users, label: "Page 2", path: "/some-path" },
+  { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
+  { icon: MessageSquare, label: "Role-Play Chat", path: "/chat" },
+  { icon: BookOpen, label: "Story Generator", path: "/stories" },
+  { icon: Wand2, label: "My Scenarios", path: "/scenarios" },
+  { icon: Library, label: "Scenario Library", path: "/library" },
+  { icon: Image, label: "Image Generator", path: "/images" },
+  { icon: Users, label: "Characters", path: "/characters" },
+  { icon: Key, label: "API Keys", path: "/api-keys" },
 ];
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";

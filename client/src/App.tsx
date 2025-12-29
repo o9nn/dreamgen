@@ -5,31 +5,44 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Dashboard from "./pages/Dashboard";
+import ApiKeys from "./pages/ApiKeys";
+import Chat from "./pages/Chat";
+import ChatSession from "./pages/ChatSession";
+import Stories from "./pages/Stories";
+import StoryEditor from "./pages/StoryEditor";
+import Scenarios from "./pages/Scenarios";
+import ScenarioEditor from "./pages/ScenarioEditor";
+import ScenarioLibrary from "./pages/ScenarioLibrary";
+import ImageGenerator from "./pages/ImageGenerator";
+import Characters from "./pages/Characters";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
+      <Route path="/" component={Home} />
+      <Route path="/dashboard" component={Dashboard} />
+      <Route path="/api-keys" component={ApiKeys} />
+      <Route path="/chat" component={Chat} />
+      <Route path="/chat/:id" component={ChatSession} />
+      <Route path="/stories" component={Stories} />
+      <Route path="/stories/:id" component={StoryEditor} />
+      <Route path="/scenarios" component={Scenarios} />
+      <Route path="/scenarios/new" component={ScenarioEditor} />
+      <Route path="/scenarios/:id" component={ScenarioEditor} />
+      <Route path="/library" component={ScenarioLibrary} />
+      <Route path="/images" component={ImageGenerator} />
+      <Route path="/characters" component={Characters} />
+      <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
           <Toaster />
           <Router />
